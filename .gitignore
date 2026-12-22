@@ -1,0 +1,17 @@
+# Dependencies
+node_modules/
+
+# Build output — regenerated from recipes/ + photos/, never committed
+dist/
+
+# Bun
+bun.lockb
+
+# OS noise
+Thumbs.db
+.DS_Store
+
+# Editor noise
+*.swp
+.vscode/
+.idea/
