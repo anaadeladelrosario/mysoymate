@@ -102,7 +102,7 @@ Invalid input should render with a visible warning rather than failing the build
 ---
 title: Flan
 portions: 8
-time: 3 h
+time: 1 h + 2 h chilling
 ingredients:
   - section: Flan batter
   - amount: 1
