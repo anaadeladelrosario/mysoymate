@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flan — sakura dark</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, "Segoe UI", Roboto, system-ui, sans-serif;
+    margin: 0;
+    padding: 2rem 1.5rem;
+    color: #e6dbdf;
+    background: #2c2024;
+    line-height: 1.55;
+    font-size: 17px;
+  }
+  .columns {
+    display: grid;
+    grid-template-columns: 1fr 300px;
+    gap: 2.8rem;
+    max-width: 940px;
+    margin: 0 auto;
+  }
+  h1 {
+    font-family: Georgia, "Iowan Old Style", serif;
+    font-size: 2.2rem;
+    font-weight: 600;
+    margin: 0 0 0.5rem;
+    color: #eda1ad;
+  }
+  .meta {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    color: #f1ce9d;
+    font-weight: 600;
+    font-size: 0.95rem;
+    margin-bottom: 1.1rem;
+  }
+  .ingredients h2, .steps h2, .notes h2 {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.09em;
+    color: #e79dc2;
+    margin: 0 0 0.7rem;
+  }
+  .ingredients {
+    background: #372a2e;
+    border-radius: 8px;
+    padding: 1.2rem 1.3rem;
+  }
+  .ingredients ul { list-style: none; margin: 0; padding: 0; }
+  .ingredients li {
+    padding: 0.4rem 0;
+    border-bottom: 1px solid #4a3b40;
+    display: flex;
+    gap: 0.6rem;
+  }
+  .ingredients li:last-child { border-bottom: none; }
+  .amt { font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; color: #f1ce9d; }
+  .section-label {
+    font-weight: 700;
+    margin-top: 0.9rem;
+    color: #eda1ad;
+    font-size: 0.9rem;
+  }
+  .section-label:first-child { margin-top: 0; }
+  .steps ol { padding-left: 1.4rem; margin: 0; }
+  .steps li { margin-bottom: 1rem; padding-left: 0.35rem; }
+  .steps li::marker { color: #eda1ad; font-weight: 600; }
+  .notes {
+    background: #502b34;
+    border-radius: 8px;
+    padding: 1rem 1.2rem;
+    margin-top: 2rem;
+    font-size: 0.97rem;
+  }
+  .notes h2 { margin-bottom: 0.4rem; }
+  .photo-placeholder {
+    margin-top: 2rem;
+    background: #372a2e;
+    border-radius: 8px;
+    border: 1px dashed #6b5a61;
+    color: #99828b;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    aspect-ratio: 4/3;
+    font-size: 0.95rem;
+  }
+  @media (max-width: 720px) {
+    body { font-size: 18px; padding: 1.2rem 1rem; }
+    .columns { display: flex; flex-direction: column; gap: 1.6rem; }
+    .ingredients-block { order: -1; }
+  }
+</style>
+</head>
+<body>
+<div class="columns">
+  <div class="main-col">
+    <h1>Flan</h1>
+    <div class="steps">
+      <h2>Steps</h2>
+      <ol>
+        <li>Whisk the condensed milk, evaporated milk, vanilla extract, and eggs together with an electric mixer until properly mixed.</li>
+        <li>For the caramel: add the sugar and water to a pan over high heat. Move the pan constantly in circular motions so the caramel cooks evenly.</li>
+        <li>Keep heating until the caramel is golden brown and completely liquid.</li>
+        <li>Pour the caramel into the flan mold, coating the walls. Let it cool until it crystallizes slightly.</li>
+        <li>Pour the milk mixture into the mold and seal it.</li>
+        <li>Place in the pressure cooker on high heat. Once the cooker reaches pressure, lower to medium heat (4 on an electric stove) and cook for 45 minutes.</li>
+        <li>Let the flan cool down for 1–2 hours, then refrigerate. Serve cold.</li>
+      </ol>
+    </div>
+    <div class="photo-placeholder">photo — how it turned out</div>
+    <div class="notes">
+      <h2>Notes</h2>
+      Best made the day before, or in the morning if serving for dinner.
+    </div>
+  </div>
+  <div class="ingredients-block">
+    <div class="ingredients">
+      <div class="meta">
+        <span>8 portions</span>
+        <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" style="vertical-align:-2px;margin-right:5px"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>1 h + 2 h chilling</span>
+      </div>
+      <ul>
+        <li class="section-label">Flan batter</li>
+        <li><span class="amt">1 can</span><span>condensed milk</span></li>
+        <li><span class="amt">1 can</span><span>evaporated milk</span></li>
+        <li><span class="amt">1 tsp</span><span>vanilla extract</span></li>
+        <li><span class="amt">5</span><span>eggs</span></li>
+        <li class="section-label">Caramel</li>
+        <li><span class="amt">10 tbsp</span><span>sugar</span></li>
+        <li><span class="amt">4 tbsp</span><span>water</span></li>
+      </ul>
+    </div>
+  </div>
+</div>
+</body>
+</html>
