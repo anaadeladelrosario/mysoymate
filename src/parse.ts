@@ -114,13 +114,20 @@ function parseIngredients(raw: unknown, warnings: string[]): IngredientEntry[] {
   return entries;
 }
 
-/** Extract the markdown text of a `## Name` section, up to the next `##` or end of file. */
+/** Extract the markdown text of a `## Name` section, up to the next `##` heading or end of file. */
 function extractSection(body: string, name: string): string | null {
-  const re = new RegExp(`^## ${name}\\s*\\r?\\n([\\s\\S]*?)(?=^## |\\s*$)`, "im");
+  // Section ends at the next ## heading…
+  const re = new RegExp(`^## ${name}\\s*\\r?\\n([\\s\\S]*?)(?=^## )`, "im");
   const m = body.match(re);
-  if (!m) return null;
-  const text = m[1].trim();
-  return text.length > 0 ? text : null;
+  const text = m ? m[1].trim() : extractToEnd(body, name);
+  return text && text.length > 0 ? text : null;
+}
+
+/** …or, if no further heading exists, at end of string. */
+function extractToEnd(body: string, name: string): string | null {
+  const re = new RegExp(`^## ${name}\\s*\\r?\\n([\\s\\S]*)$`, "im");
+  const m = body.match(re);
+  return m ? m[1].trim() : null;
 }
 
 function str(v: unknown): string | undefined {
