@@ -15,7 +15,8 @@ import {
 } from "node:fs";
 import { join, extname } from "node:path";
 import { parseRecipeFile } from "./parse.ts";
-import { renderRecipePage } from "./render.ts";
+import { renderRecipePage, renderIndexPage } from "./render.ts";
+import type { Recipe } from "./recipe.ts";
 
 const ROOT = new URL("..", import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, "$1");
 const RECIPES_DIR = join(ROOT, "recipes");
@@ -52,12 +53,14 @@ export function build(): boolean {
 
   let warningCount = 0;
   let failed = false;
+  const recipes: Recipe[] = [];
   for (const file of files) {
     const slug = file.replace(/\.md$/, "");
     try {
       const recipe = parseRecipeFile(join(RECIPES_DIR, file), slug);
       const html = renderRecipePage(recipe);
       writeFileSync(join(DIST, "recipes", `${slug}.html`), html);
+      recipes.push(recipe);
       if (recipe.warnings.length > 0) {
         warningCount += recipe.warnings.length;
         console.warn(`⚠ ${slug}: ${recipe.warnings.length} warning(s):`);
@@ -70,6 +73,8 @@ export function build(): boolean {
       failed = true;
     }
   }
+
+  writeFileSync(join(DIST, "index.html"), renderIndexPage(recipes));
 
   if (existsSync(PHOTOS_DIR)) {
     cpSync(PHOTOS_DIR, join(DIST, "photos"), { recursive: true });

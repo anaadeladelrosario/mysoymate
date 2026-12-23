@@ -84,6 +84,42 @@ ${CSS}
 }
 
 /**
+ * Minimal home page — list of all recipes with links.
+ * Interim version: the real home page (search, thumbnails, magic ball)
+ * is todo item 6, informed by the research in item 5.
+ */
+export function renderIndexPage(recipes: Recipe[]): string {
+  const sorted = [...recipes].sort((a, b) => a.title.localeCompare(b.title));
+  const items = sorted
+    .map((r) => `<li><a href="recipes/${r.slug}.html">${escapeHtml(r.title)}</a></li>`)
+    .join("\n");
+
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My soy mate recipes</title>
+<style>
+${CSS}
+.recipe-list { list-style: none; padding: 0; max-width: 480px; margin: 0 auto; }
+.recipe-list li { margin: 1.4rem 0; }
+.recipe-list a { color: var(--accent); text-decoration: none; font-size: 1.3rem; font-family: Georgia, "Iowan Old Style", serif; }
+.recipe-list a:hover { text-decoration: underline; }
+.home-title { max-width: 480px; margin: 0 auto 2rem; }
+.heart { color: #eda1ad; }
+</style>
+</head>
+<body>
+<h1 class="home-title">My soy mate recipes <span class="heart">&hearts;</span></h1>
+<ul class="recipe-list">
+${items}
+</ul>
+</body>
+</html>`;
+}
+
+/**
  * Sakura palette — see docs/palette.md.
  * Colors are CSS custom properties; light/dark selected via prefers-color-scheme
  * until the manual toggle (todo item 11) lands.
