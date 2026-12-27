@@ -94,6 +94,22 @@ export function renderIndexPage(recipes: Recipe[]): string {
     .map((r) => `<li data-slug="${r.slug}"><a href="recipes/${r.slug}.html">${escapeHtml(r.title)}</a></li>`)
     .join("\n");
 
+  // Recently added, newest first — recipes without photos are excluded
+  // from the thumbnail row but remain in the list below.
+  const recent = [...recipes]
+    .sort((a, b) => b.addedDate.localeCompare(a.addedDate))
+    .filter((r) => r.photo);
+  const thumbs = recent
+    .map(
+      (r) => `<a class="thumb" href="recipes/${r.slug}.html">
+  <img src="thumbs/${escapeHtml(r.photo!)}" alt="${escapeHtml(r.title)}" loading="lazy">
+  <span>${escapeHtml(r.title)}</span>
+</a>`
+    )
+    .join("\n");
+  const thumbRow =
+    recent.length > 0 ? `<div class="thumb-row">${thumbs}</div>` : "";
+
   // Search index: plain-text matching (item 5 conclusion) across title,
   // ingredients, and notes. Diacritics are stripped so "lok" matches "lök".
   const searchIndex = sorted.map((r) => ({
@@ -136,6 +152,35 @@ ${CSS}
 .search-box input:focus { border-color: var(--accent); }
 .search-box input::placeholder { color: var(--text); opacity: 0.45; }
 .no-results { max-width: 480px; margin: 0 auto; opacity: 0.6; font-style: italic; display: none; }
+.thumb-row {
+  max-width: 480px;
+  margin: 0 auto 2rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 0.8rem;
+}
+.thumb {
+  display: block;
+  text-decoration: none;
+  color: var(--text);
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+}
+.thumb img {
+  width: 100%;
+  aspect-ratio: 4/3;
+  object-fit: cover;
+  display: block;
+}
+.thumb span {
+  display: block;
+  padding: 0.5rem 0.6rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
 </style>
 </head>
 <body>
@@ -143,6 +188,7 @@ ${CSS}
 <div class="search-box">
   <input type="search" id="search" placeholder="Search recipes…" autocomplete="off">
 </div>
+${thumbRow}
 <ul class="recipe-list" id="recipe-list">
 ${items}
 </ul>

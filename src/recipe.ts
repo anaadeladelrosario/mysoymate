@@ -33,6 +33,8 @@ export interface Recipe {
   notesHtml: string | null;
   /** Filename without extension, e.g. "flan" — used for URLs. */
   slug: string;
+  /** ISO date the recipe was first committed (or now, if uncommitted). */
+  addedDate: string;
   /** Validation warnings — a malformed family recipe still renders. */
   warnings: string[];
 }

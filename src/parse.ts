@@ -11,12 +11,12 @@ import {
   type Recipe,
 } from "./recipe.ts";
 
-export function parseRecipeFile(path: string, slug: string): Recipe {
+export function parseRecipeFile(path: string, slug: string, addedDate?: string): Recipe {
   const raw = readFileSync(path, "utf-8");
-  return parseRecipe(raw, slug);
+  return parseRecipe(raw, slug, addedDate);
 }
 
-export function parseRecipe(raw: string, slug: string): Recipe {
+export function parseRecipe(raw: string, slug: string, addedDate?: string): Recipe {
   const warnings: string[] = [];
 
   // Split frontmatter from body
@@ -59,6 +59,7 @@ export function parseRecipe(raw: string, slug: string): Recipe {
     stepsHtml: stepsMd ? (marked.parse(stepsMd) as string) : "",
     notesHtml: notesMd ? (marked.parse(notesMd) as string) : null,
     slug,
+    addedDate: addedDate ?? new Date().toISOString(),
     warnings,
   };
 }
