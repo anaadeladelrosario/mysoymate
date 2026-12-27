@@ -91,8 +91,21 @@ ${CSS}
 export function renderIndexPage(recipes: Recipe[]): string {
   const sorted = [...recipes].sort((a, b) => a.title.localeCompare(b.title));
   const items = sorted
-    .map((r) => `<li><a href="recipes/${r.slug}.html">${escapeHtml(r.title)}</a></li>`)
+    .map((r) => `<li data-slug="${r.slug}"><a href="recipes/${r.slug}.html">${escapeHtml(r.title)}</a></li>`)
     .join("\n");
+
+  // Search index: plain-text matching (item 5 conclusion) across title,
+  // ingredients, and notes. Diacritics are stripped so "lok" matches "lök".
+  const searchIndex = sorted.map((r) => ({
+    slug: r.slug,
+    text: normalizeForSearch(
+      [
+        r.title,
+        ...r.ingredients.flatMap((i) => (isSection(i) ? [] : [i.item])),
+        r.notesHtml ? stripTags(r.notesHtml) : "",
+      ].join(" ")
+    ),
+  }));
 
   return `<!DOCTYPE html>
 <html lang="en">
@@ -106,17 +119,68 @@ ${CSS}
 .recipe-list li { margin: 1.4rem 0; }
 .recipe-list a { color: var(--accent); text-decoration: none; font-size: 1.3rem; font-family: Georgia, "Iowan Old Style", serif; }
 .recipe-list a:hover { text-decoration: underline; }
-.home-title { max-width: 480px; margin: 0 auto 2rem; }
+.home-title { max-width: 480px; margin: 0 auto 1.2rem; }
 .heart { color: #eda1ad; }
+.search-box { max-width: 480px; margin: 0 auto 1.5rem; }
+.search-box input {
+  width: 100%;
+  padding: 0.6rem 0.9rem;
+  font-size: 1rem;
+  font-family: inherit;
+  color: var(--text);
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  outline: none;
+}
+.search-box input:focus { border-color: var(--accent); }
+.search-box input::placeholder { color: var(--text); opacity: 0.45; }
+.no-results { max-width: 480px; margin: 0 auto; opacity: 0.6; font-style: italic; display: none; }
 </style>
 </head>
 <body>
 <h1 class="home-title">My soy mate recipes <span class="heart">&hearts;</span></h1>
-<ul class="recipe-list">
+<div class="search-box">
+  <input type="search" id="search" placeholder="Search recipes…" autocomplete="off">
+</div>
+<ul class="recipe-list" id="recipe-list">
 ${items}
 </ul>
+<p class="no-results" id="no-results">No recipes match.</p>
+<script>
+const INDEX = ${JSON.stringify(searchIndex)};
+function normalize(s) {
+  return s.toLowerCase().normalize("NFD").replace(/[\\u0300-\\u036f]/g, "");
+}
+const input = document.getElementById("search");
+const listItems = document.querySelectorAll("#recipe-list li");
+const noResults = document.getElementById("no-results");
+input.addEventListener("input", () => {
+  const q = normalize(input.value.trim());
+  let visible = 0;
+  for (const li of listItems) {
+    const entry = INDEX.find((e) => e.slug === li.dataset.slug);
+    const show = !q || (entry && entry.text.includes(q));
+    li.style.display = show ? "" : "none";
+    if (show) visible++;
+  }
+  noResults.style.display = visible === 0 ? "block" : "none";
+});
+</script>
 </body>
 </html>`;
+}
+
+/** Lowercase + strip diacritics, matching the client-side normalize(). */
+function normalizeForSearch(s: string): string {
+  return s
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "");
+}
+
+function stripTags(html: string): string {
+  return html.replace(/<[^>]+>/g, " ");
 }
 
 /**
