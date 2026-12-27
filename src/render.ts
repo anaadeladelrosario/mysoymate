@@ -247,7 +247,7 @@ const CSS = `
   --section-label: #ad3f5c;
   --marker: #c95f7a;
   --amt: #362b30;
-  --card-bg: transparent;
+  --card-bg: #f5e6ea;
   --border: #eedfe3;
   --notes-bg: #f5e6ea;
   --photo-bg: #f3e8ea;
@@ -347,6 +347,8 @@ html .main-col h1 { color: var(--heading); }
 .notes h2 { margin-bottom: 0.4rem; }
 .photo img {
   width: 100%;
+  max-height: 480px;
+  object-fit: cover;
   border-radius: 8px;
   margin-top: 2rem;
 }
@@ -385,7 +387,7 @@ h1.title-mobile { display: none; margin: 0 0 0.9rem; font-size: 1.6rem; color: v
 }
 .warnings ul { margin: 0.4rem 0 0; padding-left: 1.2rem; }
 @media (max-width: 720px) {
-  body { font-size: 18px; padding: 1.2rem 1rem; }
+  body { padding: 1.2rem 1rem; }
   .columns { display: flex; flex-direction: column; gap: 1.6rem; }
   .ingredients-block { order: -1; }
   h1.title-desktop { display: none; }

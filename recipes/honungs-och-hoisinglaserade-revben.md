@@ -37,7 +37,9 @@ ingredients:
   - amount: 1
     unit: msk
     item: gochujang (eller sambal oelek för mer hetta)
-  - item: salt
+  - amount: 1
+    unit: msk
+    item: salt
 ---
 
 ## Steps
