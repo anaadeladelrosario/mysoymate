@@ -2,6 +2,7 @@
 title: Honungs- och hoisinglaserade revben
 portions: 4
 time: 2 h
+photo: revben_honung.jpg
 ingredients:
   - amount: 1.2
     unit: kg

@@ -2,6 +2,7 @@
 title: Tamagoyaki
 portions: 2
 time: 20 min
+photo: tamagoyaki.jpg
 ingredients:
   - amount: 4
     item: eggs

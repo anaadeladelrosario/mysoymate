@@ -2,6 +2,7 @@
 title: Flan
 portions: 8
 time: 1 h + 2 h chilling
+photo: flan.jpg
 ingredients:
   - section: Flan batter
   - amount: 1
