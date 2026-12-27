@@ -110,7 +110,7 @@ export function renderIndexPage(recipes: Recipe[]): string {
     )
     .join("\n");
   const thumbRow =
-    recent.length > 0 ? `<div class="thumb-row">${thumbs}</div>` : "";
+    recent.length > 0 ? `<div class="thumb-row" id="thumb-row">${thumbs}</div>` : "";
 
   // Search index: plain-text matching (item 5 conclusion) across title,
   // ingredients, and notes. Diacritics are stripped so "lok" matches "lök".
@@ -203,8 +203,10 @@ function normalize(s) {
 const input = document.getElementById("search");
 const listItems = document.querySelectorAll("#recipe-list li");
 const noResults = document.getElementById("no-results");
+const thumbRow = document.getElementById("thumb-row");
 input.addEventListener("input", () => {
   const q = normalize(input.value.trim());
+  if (thumbRow) thumbRow.style.display = q ? "none" : "";
   let visible = 0;
   for (const li of listItems) {
     const entry = INDEX.find((e) => e.slug === li.dataset.slug);
