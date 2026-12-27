@@ -58,6 +58,7 @@ ${CSS}
 </style>
 </head>
 <body>
+<a class="back-link" href="../index.html" aria-label="Back to all recipes">←</a>
 <div class="columns">
   <div class="main-col">
     <h1>${escapeHtml(recipe.title)}</h1>
@@ -358,6 +359,17 @@ html .main-col h1 { color: var(--heading); }
   aspect-ratio: 4/3;
   font-size: 0.95rem;
 }
+.back-link {
+  display: inline-block;
+  font-size: 1.6rem;
+  line-height: 1;
+  color: var(--accent);
+  text-decoration: none;
+  padding: 0.4rem 0.6rem;
+  margin: -0.5rem 0 0.8rem -0.6rem;
+  border-radius: 6px;
+}
+.back-link:hover { background: var(--card-bg); }
 .warnings {
   background: #fdf0e5;
   border: 1px solid #e0b088;
