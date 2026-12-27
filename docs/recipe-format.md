@@ -48,7 +48,7 @@ The `ingredients` field is a flat YAML list. Each entry is one of two kinds:
   item: lentils
 ```
 
-- `amount` — a whole number (`5`), decimal (`0.5`), or fraction (`1/2`). **Optional** — omit for unmeasured ingredients.
+- `amount` — a whole number (`5`), decimal (`0.5`), or fraction (`1/2`). **Optional** — omit for unmeasured ingredients. **Decimals always use a point, never a comma** — even in Swedish recipes where `1,2 kg` is the natural written form, the file must say `1.2`. The parser does not understand comma decimals.
 - `unit` — lowercase free text (`g`, `dl`, `tsp`, `tbsp`, `cup`, `can`). **Optional** — omitting it means the amount is a count (`amount: 1, item: onion` = "1 onion"). Never validated, never converted: units stay in the recipe's original system.
 - `item` — required. The ingredient itself, including any qualifiers: `onion`, `salt to taste`, `condensed milk`.
 
@@ -57,6 +57,18 @@ An entry with only `item` is valid and means an unmeasured ingredient:
 ```yaml
 - item: salt to taste
 ```
+
+### Alternatives and substitutions
+
+When an ingredient differs from the source recipe, or a substitution is acceptable, write the alternative inline in the `item` text, in parentheses:
+
+```yaml
+- amount: 2
+  unit: krm
+  item: vitlökspulver (alternativt 4 klyftor färsk vitlök, skalade och rivna)
+```
+
+The canonical form (what we actually use) goes first; the alternative in parentheses after. This is prose, not structure — scaling only applies to the canonical amount, and the parenthetical passes through untouched. Write alternatives in whatever language and phrasing reads naturally; there is no fixed format beyond the parentheses.
 
 ### Section entry
 
@@ -77,6 +89,8 @@ An ordered markdown list. Prose formatting is welcome — bold, sub-lists, line 
 ### `## Notes`
 
 Freeform, optional. The living-document part of the recipe: what we changed, what to try next time. Not timestamped, not structured — append as you go.
+
+**Source attribution:** when a recipe originates elsewhere — a website, a cookbook, a person — record it in Notes: `Källa: koket.se (Jennie Walldén)` or equivalent. Keep it as long as the recipe is recognizably derived from that source, even through modifications; remove it if the recipe is ever reinvented beyond recognition.
 
 ## Scaling rules (for future implementation)
 
