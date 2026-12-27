@@ -59,9 +59,10 @@ ${CSS}
 </head>
 <body>
 <a class="back-link" href="../index.html" aria-label="Back to all recipes">←</a>
+<h1 class="title-mobile">${escapeHtml(recipe.title)}</h1>
 <div class="columns">
   <div class="main-col">
-    <h1>${escapeHtml(recipe.title)}</h1>
+    <h1 class="title-desktop">${escapeHtml(recipe.title)}</h1>
     ${warningsHtml}
     <div class="steps">
       <h2>Steps</h2>
@@ -370,6 +371,7 @@ html .main-col h1 { color: var(--heading); }
   border-radius: 6px;
 }
 .back-link:hover { background: var(--card-bg); }
+h1.title-mobile { display: none; margin: 0 0 0.9rem; font-size: 1.6rem; color: var(--heading); }
 .warnings {
   background: #fdf0e5;
   border: 1px solid #e0b088;
@@ -384,5 +386,7 @@ html .main-col h1 { color: var(--heading); }
   body { font-size: 18px; padding: 1.2rem 1rem; }
   .columns { display: flex; flex-direction: column; gap: 1.6rem; }
   .ingredients-block { order: -1; }
+  h1.title-desktop { display: none; }
+  h1.title-mobile { display: block; }
 }
 `;
